@@ -6,19 +6,19 @@
 
 Rano IDE brings project files, build commands, dependency setup, iPhone connections and App Store Connect delivery into one desktop application. Its supported build paths run locally on Windows through WSL; Rano IDE does not send your project to a build server operated by us.
 
-**Current release: 1.0.23 · Windows x64 · Free to download and use · Application source is private.**
+**Current release: 1.0.31 · Windows x64 · Free to download and use · Application source is private.**
 
-👉 **[Download Rano IDE 1.0.23](https://github.com/hrano1000/Rano-IDE/releases/download/v1.0.23/RanoIDESetup-1.0.23.exe)**
+👉 **[Download Rano IDE 1.0.31](https://github.com/hrano1000/Rano-IDE/releases/download/v1.0.31/RanoIDESetup-1.0.31.exe)**
 
 📦 **[All releases and downloads](https://github.com/hrano1000/Rano-IDE/releases)** · 🐛 **[Report a problem](https://github.com/hrano1000/Rano-IDE/issues)** · 📜 **[License](LICENSE)** · 🔐 **[Privacy and security](SECURITY.md)**
 
 This public repository contains the downloads, user documentation, branding and dependency notices. It does not publish the Rano IDE desktop application's development source. GitHub's automatically generated repository ZIP contains these documents; choose the **EXE installer** to install the application.
 
-## 🆕 What's new in 1.0.23
+## 🆕 What's new in 1.0.31
 
-- 🔎 **Check before upload** finds the matching App Store Connect app when an account is connected, then checks the release and build number.
-- 📄 If Apple blocks API access because an agreement is missing or expired, the IDE explains where the Account Holder can review the terms.
-- 📱 Includes the iPhone developer connection improvements from 1.0.22.
+- 🗣️ Flutter iOS projects using the reviewed `flutter_tts` 4.2.5 release now get automatic native preparation in the separate build workspace.
+- 🔒 The adapter preserves the plugin's original Swift implementation and stops on unreviewed or modified plugin source instead of silently changing it.
+- 📱 Previous iPhone USB recovery and App Store Connect preflight fixes remain included.
 
 ## 🧭 Contents
 
@@ -64,7 +64,7 @@ Rano IDE provides:
 
 Rano IDE is a practical development tool with experimental compiler integrations. It is not a complete replacement for every Xcode feature or every iOS project's build tools.
 
-| Project or artifact | What is available in 1.0.23 | What to know before using it |
+| Project or artifact | What is available in 1.0.31 | What to know before using it |
 | --- | --- | --- |
 | Flutter | Local Debug/Release iOS builds, release AOT compilation, IPA output, archives and supported iPhone Run workflows | Native plugins must be compatible with the local compiler or a supported adapter. Downloading a package alone cannot make an unsupported native implementation work. Profile builds are not supported. |
 | SwiftPM applications compatible with xtool | Local Swift application builds, Debug/Release configuration and existing signing/device workflows | An arbitrary Swift library package is not automatically an installable iOS application. The project needs an appropriate application configuration. |
@@ -103,7 +103,7 @@ Large projects and compiler setup can need substantial time, memory and storage.
 
 The installer shows **Create a desktop shortcut**, checked by default. A Start menu shortcut is also created. Clear the desktop checkbox if you prefer to launch from the Start menu.
 
-1. Download **RanoIDESetup-1.0.23.exe** from the [official release page](https://github.com/hrano1000/Rano-IDE/releases/tag/v1.0.23).
+1. Download **RanoIDESetup-1.0.31.exe** from the [official release page](https://github.com/hrano1000/Rano-IDE/releases/tag/v1.0.31).
 2. Compare the download with the release's **SHA256SUMS.txt** if you want to verify its integrity. On Windows, the file's SHA-256 can be checked with a checksum utility or `Get-FileHash`.
 3. Open the EXE and choose **Install & open Rano IDE**.
 4. The application installs under your Windows user's local Programs directory and creates desktop/Start menu shortcuts.
@@ -372,7 +372,7 @@ Interrupted or uncertain submissions are **not automatically re-uploaded**. Chec
 
 ## 🔢 Versions and build numbers
 
-Rano IDE's **1.0.23** version is separate from your application's version.
+Rano IDE's **1.0.31** version is separate from your application's version.
 
 - Flutter normally gets app version/build from `pubspec.yaml` and supported build overrides.
 - Native Xcode projects use their selected configuration's marketing/build settings.
@@ -434,6 +434,6 @@ Rano IDE is **freeware with private application source**. Included/downloaded th
 
 Read [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [DEPENDENCY_SOURCE_ACCESS.md](DEPENDENCY_SOURCE_ACCESS.md). Apple SDKs, project sources, credentials, signing profiles and developer build caches are excluded from the published release assets.
 
-Read the [1.0.23 App Store Connect notes](docs/AUDIT-1.0.23.md) and the [1.0.21 audit](docs/AUDIT-1.0.21.md) for earlier verification and limitations.
+Read the [1.0.31 Flutter TTS adapter notes](docs/AUDIT-1.0.31.md), the [1.0.24 USB connection notes](docs/AUDIT-1.0.24.md), the [1.0.23 App Store Connect notes](docs/AUDIT-1.0.23.md), and the [1.0.21 audit](docs/AUDIT-1.0.21.md) for verification details and limitations.
 
 For 1.0.14, the shared bundle generator writes standard Xcode product identity fields from the matching verified SDK import before signing. This corrects the omission left in 1.0.13's report-only metadata change. The actual Linux compiler and host remain separately recorded; no macOS host or stable build identifier is invented. **Check before upload** and the UI delivery guard reject missing, testing, conflicting and known unaccepted beta identities before transfer. **Release IPAs → Export details…** exposes the generated fields. Existing IPAs are unchanged; create a new archive to use the fix. Local verification does not establish Apple App Review acceptance of a new build. Transfer/signing and asset compilation implementations remain unchanged. The earlier WSL recovery protections and documented project/setup limitations remain applicable.
