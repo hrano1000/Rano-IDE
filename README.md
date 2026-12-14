@@ -6,15 +6,21 @@
 
 Rano IDE brings project files, build commands, dependency setup, iPhone connections and App Store Connect delivery into one desktop application. Its supported build paths run locally on Windows through WSL; Rano IDE does not send your project to a build server operated by us.
 
-**Current release: 1.0.32 · Windows x64 · Free to download and use · Application source is private.**
+**Current release: 1.0.33 · Windows x64 · Free to download and use · Application source is private.**
 
-👉 **[Download Rano IDE 1.0.32](https://github.com/hrano1000/Rano-IDE/releases/download/v1.0.32/RanoIDESetup-1.0.32.exe)**
+👉 **[Download Rano IDE 1.0.33](https://github.com/hrano1000/Rano-IDE/releases/download/v1.0.33/RanoIDESetup-1.0.33.exe)**
 
 📦 **[All releases and downloads](https://github.com/hrano1000/Rano-IDE/releases)** · 🐛 **[Report a problem](https://github.com/hrano1000/Rano-IDE/issues)** · 📜 **[License](LICENSE)** · 🔐 **[Privacy and security](SECURITY.md)**
 
 This public repository contains the downloads, user documentation, branding and dependency notices. It does not publish the Rano IDE desktop application's development source. GitHub's automatically generated repository ZIP contains these documents; choose the **EXE installer** to install the application.
 
-## 🆕 What's new in 1.0.32
+## 🆕 What's new in 1.0.33
+
+- 🔎 **Review permissions** checks the app, embedded frameworks and app extensions for possible missing iOS permission descriptions. The same checks run on supported release IPAs regardless of the project framework.
+- 🛠️ Rano can restore an existing explanation during export or let you add one in the organizer. **Fix and re-sign copy** checks the new release and leaves the original IPA intact.
+- 🔒 Reuse approved explanations only for the same signing team, app and target. [Read how the checks work and what they can miss](docs/AUDIT-1.0.33.md).
+
+### Also included from 1.0.32
 
 - 📍 Supported Flutter apps that declare only **When In Use** location access now compile the geolocator plugin without its optional Always request. Rebuild from source to pick up the change.
 - 🔍 **Check before upload** warns when the app or a bundled framework references Always location access without its purpose string. Review any warning in the upload confirmation.
@@ -70,7 +76,7 @@ Rano IDE provides:
 
 Rano IDE is a practical development tool with experimental compiler integrations. It is not a complete replacement for every Xcode feature or every iOS project's build tools.
 
-| Project or artifact | What is available in 1.0.32 | What to know before using it |
+| Project or artifact | What is available in 1.0.33 | What to know before using it |
 | --- | --- | --- |
 | Flutter | Local Debug/Release iOS builds, release AOT compilation, IPA output, archives and supported iPhone Run workflows | Native plugins must be compatible with the local compiler or a supported adapter. Downloading a package alone cannot make an unsupported native implementation work. Profile builds are not supported. |
 | SwiftPM applications compatible with xtool | Local Swift application builds, Debug/Release configuration and existing signing/device workflows | An arbitrary Swift library package is not automatically an installable iOS application. The project needs an appropriate application configuration. |
@@ -109,7 +115,7 @@ Large projects and compiler setup can need substantial time, memory and storage.
 
 The installer shows **Create a desktop shortcut**, checked by default. A Start menu shortcut is also created. Clear the desktop checkbox if you prefer to launch from the Start menu.
 
-1. Download **RanoIDESetup-1.0.32.exe** from the [official release page](https://github.com/hrano1000/Rano-IDE/releases/tag/v1.0.32).
+1. Download **RanoIDESetup-1.0.33.exe** from the [official release page](https://github.com/hrano1000/Rano-IDE/releases/tag/v1.0.33).
 2. Compare the download with the release's **SHA256SUMS.txt** if you want to verify its integrity. On Windows, the file's SHA-256 can be checked with a checksum utility or `Get-FileHash`.
 3. Open the EXE and choose **Install & open Rano IDE**.
 4. The application installs under your Windows user's local Programs directory and creates desktop/Start menu shortcuts.
@@ -364,6 +370,15 @@ Saved credentials and valid signing assets are reused. You normally do not repea
 
 For App Store Connect delivery, select the IPA in **Release IPAs** and use **Check before upload** to find the matching Apple app and check its release and build number. Review the result, then select **Upload…** and confirm the delivery.
 
+### 🔎 Review permission descriptions
+
+1. Open **Archives & Distribution → Release IPAs**. Select an export and click **Check before upload**. On an older saved IPA this also refreshes its checks.
+2. Choose **Review permissions**. For each relevant app or extension, explain exactly what the person can do with the requested access. For example, an expense app that uses the camera to attach receipts could say “Photograph a receipt to attach it to this expense.”
+3. Leave unrelated fields blank. An unused library may still contain an access request. Check whether the library can be configured or removed, then rebuild if needed. For photos and health data, describe only the access the app actually uses.
+4. Choose **Fix and re-sign copy**. This requires the matching distribution identity and profiles in **Signing setup**. Check the new IPA, verify its destination and build number, then confirm delivery when ready. A signed copy does not replace a build already sent to Apple.
+
+On future exports, Rano can restore missing text from the bundle's development-language **InfoPlist.strings** or a description you chose to remember on this PC. Updating the project's actual permission descriptions remains the best way to share them with other developers. These checks cannot determine the reason for access, enable capabilities or complete the App Store privacy questionnaire.
+
 Apple's membership requirements, app-record rules, permissions, agreements and signing restrictions still apply. Rano IDE does not bypass those controls.
 
 ## ☁️ Upload output and delivery receipts
@@ -380,7 +395,7 @@ Interrupted or uncertain submissions are **not automatically re-uploaded**. Chec
 
 ## 🔢 Versions and build numbers
 
-Rano IDE's **1.0.32** version is separate from your application's version.
+Rano IDE's **1.0.33** version is separate from your application's version.
 
 - Flutter normally gets app version/build from `pubspec.yaml` and supported build overrides.
 - Native Xcode projects use their selected configuration's marketing/build settings.

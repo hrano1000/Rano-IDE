@@ -10,5 +10,8 @@ dd15a42a486217cec179dc5c2d93b167b5973afebe21945c5a5b22ca9cea2d54  RanoIDE-1.0.31
 fa99fcaa81b5f5fc6daf7fc9013a247ca174bfa788b1bd8aa0c1f8e1e08dfa41  RanoIDESetup-1.0.32.exe
 eb15c69b4ffcba2101df4b4dc3c7e61c6469d5aa84787f312b6ad5ea3b49c389  RanoIDE-1.0.32-windows-x64.zip
 bbc5d21e82c5b3b413ef85a40c988ac6e1b4b5ad8669aa3b564938ee33c722ba  RanoIDE-1.0.32-backend-sources.zip
+1af30fee63eeb6affca6e417c0e64275bb2ae587261abfe40ea80b2bbfb70a54  RanoIDESetup-1.0.33.exe
+45f4b0223c9087a4f2ab5be1f8cd237cb4f2a3ffeac885ef20c16ff62a8d7a9a  RanoIDE-1.0.33-windows-x64.zip
+54153202a1243e4e148f04fdca5bcf24ede24df7cc9cf528ccb2c95d756150e4  RanoIDE-1.0.33-backend-sources.zip
 8968303c603bd30a1ab418c7f5ae340e7846625760d162a8452097672f9e7158  RanoIDE-logo.png
 8a62683bf9e7a90cb0bddda705b59ba4e7fc15f12c5aecf97f3e6c41e192049f  RanoIDE-logo.svg
