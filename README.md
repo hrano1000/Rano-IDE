@@ -6,15 +6,20 @@
 
 Rano IDE brings project files, build commands, dependency setup, iPhone connections and App Store Connect delivery into one desktop application. Its supported build paths run locally on Windows through WSL; Rano IDE does not send your project to a build server operated by us.
 
-**Current release: 1.0.33 · Windows x64 · Free to download and use · Application source is private.**
+**Current release: 1.0.34 · Windows x64 · Free to download and use · Application source is private.**
 
-👉 **[Download Rano IDE 1.0.33](https://github.com/hrano1000/Rano-IDE/releases/download/v1.0.33/RanoIDESetup-1.0.33.exe)**
+👉 **[Download Rano IDE 1.0.34](https://github.com/hrano1000/Rano-IDE/releases/download/v1.0.34/RanoIDESetup-1.0.34.exe)**
 
 📦 **[All releases and downloads](https://github.com/hrano1000/Rano-IDE/releases)** · 🐛 **[Report a problem](https://github.com/hrano1000/Rano-IDE/issues)** · 📜 **[License](LICENSE)** · 🔐 **[Privacy and security](SECURITY.md)**
 
 This public repository contains the downloads, user documentation, branding and dependency notices. It does not publish the Rano IDE desktop application's development source. GitHub's automatically generated repository ZIP contains these documents; choose the **EXE installer** to install the application.
 
-## 🆕 What's new in 1.0.33
+## 🆕 What's new in 1.0.34
+
+- 🧩 The local Flutter Swift build now preserves public Objective-C imports and header availability checks from the Runner bridging header. This supports Firebase Messaging's early setup in AppDelegate and the same import patterns for other compatible native libraries.
+- 🧾 When a bridging header contains unsupported syntax, Rano reports the file and line. Private project headers and custom Objective-C implementation files still require native build support. [See supported bridge syntax](docs/AUDIT-1.0.34.md).
+
+### Also included from 1.0.33
 
 - 🔎 **Review permissions** checks the app, embedded frameworks and app extensions for possible missing iOS permission descriptions. The same checks run on supported release IPAs regardless of the project framework.
 - 🛠️ Rano can restore an existing explanation during export or let you add one in the organizer. **Fix and re-sign copy** checks the new release and leaves the original IPA intact.
@@ -76,7 +81,7 @@ Rano IDE provides:
 
 Rano IDE is a practical development tool with experimental compiler integrations. It is not a complete replacement for every Xcode feature or every iOS project's build tools.
 
-| Project or artifact | What is available in 1.0.33 | What to know before using it |
+| Project or artifact | What is available in 1.0.34 | What to know before using it |
 | --- | --- | --- |
 | Flutter | Local Debug/Release iOS builds, release AOT compilation, IPA output, archives and supported iPhone Run workflows | Native plugins must be compatible with the local compiler or a supported adapter. Downloading a package alone cannot make an unsupported native implementation work. Profile builds are not supported. |
 | SwiftPM applications compatible with xtool | Local Swift application builds, Debug/Release configuration and existing signing/device workflows | An arbitrary Swift library package is not automatically an installable iOS application. The project needs an appropriate application configuration. |
@@ -115,7 +120,7 @@ Large projects and compiler setup can need substantial time, memory and storage.
 
 The installer shows **Create a desktop shortcut**, checked by default. A Start menu shortcut is also created. Clear the desktop checkbox if you prefer to launch from the Start menu.
 
-1. Download **RanoIDESetup-1.0.33.exe** from the [official release page](https://github.com/hrano1000/Rano-IDE/releases/tag/v1.0.33).
+1. Download **RanoIDESetup-1.0.34.exe** from the [official release page](https://github.com/hrano1000/Rano-IDE/releases/tag/v1.0.34).
 2. Compare the download with the release's **SHA256SUMS.txt** if you want to verify its integrity. On Windows, the file's SHA-256 can be checked with a checksum utility or `Get-FileHash`.
 3. Open the EXE and choose **Install & open Rano IDE**.
 4. The application installs under your Windows user's local Programs directory and creates desktop/Start menu shortcuts.
@@ -395,7 +400,7 @@ Interrupted or uncertain submissions are **not automatically re-uploaded**. Chec
 
 ## 🔢 Versions and build numbers
 
-Rano IDE's **1.0.33** version is separate from your application's version.
+Rano IDE's **1.0.34** version is separate from your application's version.
 
 - Flutter normally gets app version/build from `pubspec.yaml` and supported build overrides.
 - Native Xcode projects use their selected configuration's marketing/build settings.
