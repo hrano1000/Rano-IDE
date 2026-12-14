@@ -6,15 +6,21 @@
 
 Rano IDE brings project files, build commands, dependency setup, iPhone connections and App Store Connect delivery into one desktop application. Its supported build paths run locally on Windows through WSL; Rano IDE does not send your project to a build server operated by us.
 
-**Current release: 1.0.31 · Windows x64 · Free to download and use · Application source is private.**
+**Current release: 1.0.32 · Windows x64 · Free to download and use · Application source is private.**
 
-👉 **[Download Rano IDE 1.0.31](https://github.com/hrano1000/Rano-IDE/releases/download/v1.0.31/RanoIDESetup-1.0.31.exe)**
+👉 **[Download Rano IDE 1.0.32](https://github.com/hrano1000/Rano-IDE/releases/download/v1.0.32/RanoIDESetup-1.0.32.exe)**
 
 📦 **[All releases and downloads](https://github.com/hrano1000/Rano-IDE/releases)** · 🐛 **[Report a problem](https://github.com/hrano1000/Rano-IDE/issues)** · 📜 **[License](LICENSE)** · 🔐 **[Privacy and security](SECURITY.md)**
 
 This public repository contains the downloads, user documentation, branding and dependency notices. It does not publish the Rano IDE desktop application's development source. GitHub's automatically generated repository ZIP contains these documents; choose the **EXE installer** to install the application.
 
-## 🆕 What's new in 1.0.31
+## 🆕 What's new in 1.0.32
+
+- 📍 Supported Flutter apps that declare only **When In Use** location access now compile the geolocator plugin without its optional Always request. Rebuild from source to pick up the change.
+- 🔍 **Check before upload** warns when the app or a bundled framework references Always location access without its purpose string. Review any warning in the upload confirmation.
+- 📦 **Delivery receipts** show the recognised Info.plist key for Apple warning 90683 when Apple supplies it. The receipt distinguishes file transfer, processing and validation results.
+
+### Also included from 1.0.31
 
 - 🗣️ Flutter iOS projects using the reviewed `flutter_tts` 4.2.5 release now get automatic native preparation in the separate build workspace.
 - 🔒 The adapter preserves the plugin's original Swift implementation and stops on unreviewed or modified plugin source instead of silently changing it.
@@ -64,7 +70,7 @@ Rano IDE provides:
 
 Rano IDE is a practical development tool with experimental compiler integrations. It is not a complete replacement for every Xcode feature or every iOS project's build tools.
 
-| Project or artifact | What is available in 1.0.31 | What to know before using it |
+| Project or artifact | What is available in 1.0.32 | What to know before using it |
 | --- | --- | --- |
 | Flutter | Local Debug/Release iOS builds, release AOT compilation, IPA output, archives and supported iPhone Run workflows | Native plugins must be compatible with the local compiler or a supported adapter. Downloading a package alone cannot make an unsupported native implementation work. Profile builds are not supported. |
 | SwiftPM applications compatible with xtool | Local Swift application builds, Debug/Release configuration and existing signing/device workflows | An arbitrary Swift library package is not automatically an installable iOS application. The project needs an appropriate application configuration. |
@@ -103,7 +109,7 @@ Large projects and compiler setup can need substantial time, memory and storage.
 
 The installer shows **Create a desktop shortcut**, checked by default. A Start menu shortcut is also created. Clear the desktop checkbox if you prefer to launch from the Start menu.
 
-1. Download **RanoIDESetup-1.0.31.exe** from the [official release page](https://github.com/hrano1000/Rano-IDE/releases/tag/v1.0.31).
+1. Download **RanoIDESetup-1.0.32.exe** from the [official release page](https://github.com/hrano1000/Rano-IDE/releases/tag/v1.0.32).
 2. Compare the download with the release's **SHA256SUMS.txt** if you want to verify its integrity. On Windows, the file's SHA-256 can be checked with a checksum utility or `Get-FileHash`.
 3. Open the EXE and choose **Install & open Rano IDE**.
 4. The application installs under your Windows user's local Programs directory and creates desktop/Start menu shortcuts.
@@ -366,13 +372,15 @@ Apple's membership requirements, app-record rules, permissions, agreements and s
 
 Transfer completion means Apple received the file. **Processing** means Apple has not completed build validation yet. **Complete** is not App Review approval and is not public release.
 
-Receipts preserve available upload/file identifiers and states. Read-only status checks stop after a bounded checking period or on a terminal/error state; reopen the receipt and choose **Check selected delivery** to check again later.
+Receipts preserve available upload and file identifiers. While the organizer is open, Rano checks a pending delivery at increasing intervals until a terminal result, error or cancellation. Use **Check selected delivery** to refresh an older receipt. A verified IPA can still be processing on Apple's servers. A warning alone does not establish the reason for a delay.
+
+If Apple reports **90683**, review the missing key on the receipt. For an app that needs location only while in use, keep an accurate `NSLocationWhenInUseUsageDescription` and rebuild from source with the supported geolocator adapter. If your app needs Always access, describe that use accurately in `NSLocationAlwaysAndWhenInUseUsageDescription`. Changing an archive's build number will reuse its compiled code. See the [location and delivery notes](docs/AUDIT-1.0.32.md).
 
 Interrupted or uncertain submissions are **not automatically re-uploaded**. Check the existing receipt and App Store Connect before creating a duplicate upload. Apple may return final warnings/errors after a transfer that initially succeeded.
 
 ## 🔢 Versions and build numbers
 
-Rano IDE's **1.0.31** version is separate from your application's version.
+Rano IDE's **1.0.32** version is separate from your application's version.
 
 - Flutter normally gets app version/build from `pubspec.yaml` and supported build overrides.
 - Native Xcode projects use their selected configuration's marketing/build settings.
