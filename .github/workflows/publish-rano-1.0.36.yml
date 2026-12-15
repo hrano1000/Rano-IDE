@@ -1,0 +1,29 @@
+name: Publish Rano IDE 1.0.36
+on:
+  push:
+    branches:
+      - rano-release-assets-1.0.36
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reassemble and verify release files
+        run: |
+          mkdir release-out
+          cat release-parts/RanoIDE-1.0.36-windows-x64.zip.part* > release-out/RanoIDE-1.0.36-windows-x64.zip
+          cat release-parts/RanoIDESetup-1.0.36.exe.part* > release-out/RanoIDESetup-1.0.36.exe
+          cp release-parts/*.zip release-parts/*.png release-parts/*.svg release-parts/SHA256SUMS.txt release-out/
+          cd release-out
+          sha256sum --check SHA256SUMS.txt
+      - name: Publish verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          target=$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)
+          gh release create v1.0.36 --repo "$GITHUB_REPOSITORY" --target "$target" --title "Rano IDE 1.0.36" --notes-file release-notes.md --draft release-out/*
+          gh release edit v1.0.36 --repo "$GITHUB_REPOSITORY" --draft=false --latest
