@@ -6,15 +6,19 @@
 
 Rano IDE brings project files, build commands, dependency setup, iPhone connections and App Store Connect delivery into one desktop application. Its supported build paths run locally on Windows through WSL; Rano IDE does not send your project to a build server operated by us.
 
-**Current release: 1.0.35 · Windows x64 · Free to download and use · Application source is private.**
+**Current release: 1.0.36 · Windows x64 · Free to download and use · Application source is private.**
 
-👉 **[Download Rano IDE 1.0.35](https://github.com/hrano1000/Rano-IDE/releases/download/v1.0.35/RanoIDESetup-1.0.35.exe)**
+👉 **[Download Rano IDE 1.0.36](https://github.com/hrano1000/Rano-IDE/releases/download/v1.0.36/RanoIDESetup-1.0.36.exe)**
 
 📦 **[All releases and downloads](https://github.com/hrano1000/Rano-IDE/releases)** · 🐛 **[Report a problem](https://github.com/hrano1000/Rano-IDE/issues)** · 📜 **[License](LICENSE)** · 🔐 **[Privacy and security](SECURITY.md)**
 
 This public repository contains the downloads, user documentation, branding and dependency notices. It does not publish the Rano IDE desktop application's development source. GitHub's automatically generated repository ZIP contains these documents; choose the **EXE installer** to install the application.
 
-## 🆕 What's new in 1.0.35
+## 🆕 What's new in 1.0.36
+
+- 🛠️ Workaround for a Clang crash in libwebp during Flutter iOS release builds. Rebuild after updating. [Details](docs/AUDIT-1.0.36.md).
+
+### Also included from 1.0.35
 
 - 🔔 Flutter release builds preserve the Communication Notifications entitlement. Signing identifies targets that need a fresh Apple provisioning profile. [Read the setup steps](docs/AUDIT-1.0.35.md).
 
